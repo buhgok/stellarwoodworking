@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Stellar Woodworking's returns policy: 30-day returns, a 90-day craftsmanship promise, and help with shipping damage. Natural variation is expected. Bad craftsmanship isn't."><title>Returns Policy | Stellar Woodworking</title><link rel="canonical" href="https://stellarwoodworking.com/returns"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/icons/icon-192.png"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Stellar Woodworking"><meta property="og:title" content="Returns Policy | Stellar Woodworking"><meta property="og:description" content="Stellar Woodworking's returns policy: 30-day returns, a 90-day craftsmanship promise, and help with shipping damage. Natural variation is expected. Bad craftsmanship isn't."><meta property="og:url" content="https://stellarwoodworking.com/returns"><meta property="og:image" content="https://stellarwoodworking.com/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A handcrafted maple and walnut cutting board from Stellar Woodworking"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.cdnfonts.com/css/scriptina-pro" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body>
+<header class="site-header"><nav class="nav"><a class="brand" href="index.html" aria-label="Stellar Woodworking home"><img class="brand-logo" src="assets/stellar-logo.webp" alt="Stellar Woodworking"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation"><span></span><span></span><span></span></button><div class="nav-links" id="site-menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="start-a-project.html" class="nav-cta">Start a Project</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="page-hero-inner"><div class="eyebrow">Returns Policy</div><h1>Natural variation is expected.<br>Bad craftsmanship isn't.</h1><p>Every board is made by hand from real wood. Here's how we make things right.</p></div></section>
+<section class="cream-section"><div class="section-inner"><div class="policy"><div class="policy-item"><h3>Changed your mind?</h3><p>Every board is cut from real wood, so grain and color vary, and yours won't look exactly like the photos of another. If it isn't right for you, send it back unused, in its original condition and packaging, within 30 days of delivery. Once it arrives, we'll refund the price of the board. You are responsible for return shipping, and original shipping costs are not refundable.</p></div><div class="policy-item"><h3>Something wrong with how it was made?</h3><p>If your board cracks, splits, warps badly, a glue joint fails, or it isn't what we described, within 90 days of delivery under normal use and care, we'll make it right: we'll repair it, replace it with a comparable board, or refund you, and we'll cover the shipping.</p></div><div class="policy-item"><h3>Damaged in shipping?</h3><p>Let us know within 7 days of delivery with photos, and keep the packaging. We'll replace or refund it, including shipping.</p></div><div class="policy-item"><h3>Not covered</h3><p>Damage from the dishwasher, soaking, high heat, or going without oil, plus normal knife marks and wear.</p></div><div class="policy-item"><h3>Custom work</h3><p>Custom furniture, built-ins and personalized pieces can be returned for defects but not for a change of mind.</p></div><div class="policy-item"><h3>Refunds</h3><p>Refunds go back to your original payment method within 5 business days of our receiving the return.</p></div></div></div></section>
+<section class="project-cta"><div class="section-inner"><div class="eyebrow">Questions?</div><h2>Just email us.</h2><p>We'd rather fix a problem than lose a customer.</p><a class="button" href="mailto:contact@stellarwoodworking.com">contact@stellarwoodworking.com</a></div></section>
+</main><footer><div class="footer-inner"><span>© 2026 Stellar Woodworking</span><span>Crafting beautiful, lasting things.</span><a class="footer-link" href="returns.html">Returns Policy</a></div></footer><script>
+    const menuToggle=document.querySelector('.menu-toggle');
+    const navLinks=document.querySelector('.nav-links');
+    if(menuToggle&&navLinks){
+      menuToggle.addEventListener('click',()=>{
+        const open=menuToggle.getAttribute('aria-expanded')==='true';
+        menuToggle.setAttribute('aria-expanded',String(!open));
+        menuToggle.setAttribute('aria-label',open?'Open navigation':'Close navigation');
+        navLinks.classList.toggle('is-open',!open);
+      });
+      navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+        menuToggle.setAttribute('aria-expanded','false');
+        menuToggle.setAttribute('aria-label','Open navigation');
+        navLinks.classList.remove('is-open');
+      }));
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){
+          menuToggle.setAttribute('aria-expanded','false');
+          menuToggle.setAttribute('aria-label','Open navigation');
+          navLinks.classList.remove('is-open');
+        }
+      });
+    }
+  </script></body></html>
