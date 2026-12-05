@@ -153,7 +153,7 @@
       </dl>
       <p class="cart-message" role="status" id="cart-message">${esc(state.notice)}</p>
       <div id="paypal-buttons"></div>
-      ${state.catalog.paypalClientId ? '<p class="form-note">Pay securely with PayPal, Venmo or a debit/credit card. No PayPal account needed.</p>' : '<p class="form-note">Online checkout is being set up. Please check back soon.</p>'}`;
+      ${state.catalog.paypalClientId ? '<p class="form-note">Pay securely with PayPal, Venmo or a debit/credit card. No PayPal account needed. Returns accepted within 30 days: see our <a href="returns.html">returns policy</a>.</p>' : '<p class="form-note">Online checkout is being set up. Please check back soon.</p>'}`;
     mountPayPal();
   }
 
