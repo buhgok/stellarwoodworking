@@ -73,3 +73,5 @@ img.shop-image{display:block;width:100%;object-fit:cover;padding:0}
 /* Returns policy page and footer link */
 .policy{max-width:760px;margin:0 auto;display:grid;gap:1.75rem}.policy-item h3{font-size:1.35rem;margin-bottom:.4rem}.policy-item p{color:var(--muted);line-height:1.7}
 .footer-link{color:#d8c690;text-decoration:underline;text-underline-offset:3px}.footer-link:hover,.footer-link:focus-visible{color:#fff}
+/* A product linked from Google Shopping lands just below the top edge */
+.shop-card{scroll-margin-top:1rem}
