@@ -36,6 +36,9 @@
       .filter(l => l.qty > 0);
     saveCart();
     render();
+    // A link to one product (e.g. from Google Shopping) scrolls to its card.
+    const linked = location.hash.startsWith('#p-') && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (linked) linked.scrollIntoView({ block: 'start' });
   }
 
   function render() {
@@ -54,7 +57,7 @@
       const full = inCart(p.id) >= p.available;
       const stock = soldOut ? 'Sold' : p.unique ? 'One of a kind' : `${p.available} in stock`;
       const button = soldOut ? 'Sold' : full ? (p.unique ? 'In Your Cart' : 'All in Your Cart') : 'Add to Cart';
-      return `<article class="shop-card${soldOut ? ' is-sold' : ''}">
+      return `<article class="shop-card${soldOut ? ' is-sold' : ''}" id="p-${esc(p.id)}">
         ${gallery(p)}
         <div class="shop-card-content">
           <h3>${esc(p.name)}</h3>
