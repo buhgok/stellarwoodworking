@@ -1,8 +1,8 @@
 # Stellar Woodworking website — notes for Claude
 
 The public site for Stellar Woodworking (stellarwoodworking.com): static HTML/CSS/JS on Cloudflare Pages, plus a
-shop whose catalog, stock and orders live in WOOD (`buhgok/wood`, the staff app). The owner mostly works from an
-iPhone: explain in plain language and keep steps short.
+shop whose catalog, stock and orders live in WOOD (`buhgok/wood`, the staff app). The owner does most dev work
+and testing from a computer, and checks pages on an iPhone: explain in plain language and keep steps short.
 
 ## Layout
 - `public/` is the published site (Cloudflare build output directory `public`): `index.html`, `shop.html` + `shop.js`,
