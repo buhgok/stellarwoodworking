@@ -1,3 +1,5 @@
+/* Heading font, hosted by cdnfonts.com. Declared here (not with their stylesheet) so it can't hold up the page: text shows at once and switches when the font arrives. */
+@font-face{font-family:'Scriptina Pro';font-style:italic;font-weight:300;font-display:swap;src:local('Scriptina Pro'),url('https://fonts.cdnfonts.com/s/9175/Scriptina%20Pro.woff') format('woff')}
 :root{--black:#11110f;--charcoal:#1b1b18;--cream:#f5f2ea;--paper:#fbfaf7;--gold:#d8b24c;--wood:#8b5e3c;--text:#24231f;--muted:#6d6a61;--max-width:1400px}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Georgia,"Times New Roman",serif;color:var(--text);background:var(--paper);line-height:1.6}a{color:inherit;text-decoration:none}
 .site-header{position:relative;width:100%;z-index:1000;background:var(--black);border-bottom:1px solid rgba(216,178,76,.25)}
