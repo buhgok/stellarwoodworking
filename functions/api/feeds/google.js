@@ -1,18 +1,22 @@
 // GET /api/feeds/google: the product feed for Google Merchant Center (free
 // Shopping listings). Built live from WOOD's catalog, so prices and stock stay
-// current; Merchant Center fetches it on a schedule. Pickup-only products are
-// left out, since Google's listings expect delivery.
+// current; Merchant Center fetches it on a schedule. Each item carries the
+// shop's shipping price for one piece. Pickup-only products are left out,
+// since Google's listings expect delivery.
 import { failureReason, photoUrl, wood } from "../../_shared/shop.js";
 
 const xml = (s) => String(s ?? "").replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c]);
 
 export function feedXml(catalog, site, env) {
   const currency = catalog.currency || "USD";
+  const freeOver = catalog.shipping?.free_over == null ? null : Number(catalog.shipping.free_over);
   const items = catalog.listings
     .filter((l) => l.shippable)
     .map((l) => {
       const images = (l.images || []).map((path) => new URL(photoUrl(env, path), site).href);
       const description = [l.description, l.details].filter(Boolean).join(" ") || l.name;
+      // Shipping for one of this product, as the shop charges it.
+      const ship = freeOver != null && Number(l.price) >= freeOver ? 0 : Number(l.shipping?.first ?? 0);
       return `    <item>
       <g:id>${xml(l.listing_id)}</g:id>
       <g:title>${xml(l.name)}</g:title>
@@ -20,6 +24,7 @@ export function feedXml(catalog, site, env) {
       <g:link>${xml(`${site}/shop.html#p-${l.listing_id}`)}</g:link>
 ${images[0] ? `      <g:image_link>${xml(images[0])}</g:image_link>\n` : ""}${images.slice(1, 11).map((u) => `      <g:additional_image_link>${xml(u)}</g:additional_image_link>\n`).join("")}      <g:availability>${Number(l.available) > 0 ? "in_stock" : "out_of_stock"}</g:availability>
       <g:price>${Number(l.price).toFixed(2)} ${xml(currency)}</g:price>
+      <g:shipping><g:country>US</g:country><g:price>${ship.toFixed(2)} ${xml(currency)}</g:price></g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Stellar Woodworking</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
