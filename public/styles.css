@@ -73,3 +73,8 @@ img.shop-image{display:block;width:100%;object-fit:cover;padding:0}
 /* Returns policy page and footer link */
 .policy{max-width:760px;margin:0 auto;display:grid;gap:1.75rem}.policy-item h3{font-size:1.35rem;margin-bottom:.4rem}.policy-item p{color:var(--muted);line-height:1.7}
 .footer-link{color:#d8c690;text-decoration:underline;text-underline-offset:3px}.footer-link:hover,.footer-link:focus-visible{color:#fff}
+/* Phones and tablets: a Shop button beside the menu, so the shop is always one tap away */
+.header-shop{display:none}
+@media(max-width:900px){.header-shop{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-left:auto;padding:0 1.1rem;background:var(--gold);color:var(--black);font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.04em;position:relative;z-index:1004}.header-shop:hover{background:#e4c463}}
+/* Small phones: a tighter hero, so Shop Now shows on the first screen */
+@media(max-width:560px){.hero-photo-placeholder{height:170px}.hero-title-script{font-size:clamp(3rem,12.5vw,4.3rem)}.hero-copy{margin:1rem 0 1.25rem}.hero-inner>div:first-child{padding-top:.75rem}}
