@@ -42,9 +42,10 @@ Local preview: `npx wrangler pages dev public` (from the repository's top folder
 | `PAYPAL_CLIENT_ID` | PayPal REST app client ID |
 | `PAYPAL_CLIENT_SECRET` | PayPal REST app secret (secret) |
 | `PAYPAL_ENV` | `live` for production only; anything else uses the PayPal sandbox |
-| `NTFY_TOPIC` | Optional (secret): private ntfy topic for phone alerts on new and problem orders. Leave unset on Preview |
-| `NTFY_CLICK_URL` | Optional: opened when an alert is tapped, e.g. `https://wood.stellarwoodworking.com` |
-| `NTFY_SERVER`, `NTFY_TOKEN` | Optional: another ntfy server, and an access token for a protected topic |
+| `RESEND_API_KEY` | Optional (secret): Resend API key for email alerts on new and problem orders. Unset = no alerts |
+| `ALERT_EMAIL_TO` | Who gets the alerts: one address, or several separated by commas |
+| `ALERT_EMAIL_FROM` | Optional sender, default `Stellar Woodworking <alerts@stellarwoodworking.com>` |
+| `ALERT_LINK` | Optional link added to each alert, e.g. `https://wood.stellarwoodworking.com` |
 
 Never put WOOD's Supabase secret / `service_role` key here.
 

@@ -68,7 +68,7 @@ export async function onRequestPost({ params, env, waitUntil }) {
         : null,
     });
 
-    // Tell the owners' phones, without holding up the shopper's confirmation.
+    // Email the owners, without holding up the shopper's confirmation.
     const items = (order.data.purchase_units?.[0]?.items || []).reduce((n, item) => n + (Number(item.quantity) || 0), 0);
     waitUntil(notify(env, orderAlert({
       record,
