@@ -76,7 +76,8 @@ export async function notify(env, alert) {
       body: JSON.stringify({
         from: env.ALERT_EMAIL_FROM || "Stellar Woodworking <alerts@stellarwoodworking.com>",
         to,
-        subject: alert.subject,
+        // Sandbox (preview) alerts say so, so they're never mistaken for real orders.
+        subject: env.PAYPAL_ENV === "live" ? alert.subject : `[TEST] ${alert.subject}`,
         text,
       }),
       signal: AbortSignal.timeout(10000),
